@@ -8,6 +8,17 @@ Nome FerrazTV, pacote `pt.ferraz.jellyferraztv`, cores roxas, emblema da montanh
 ## O que vem do original
 Todo o resto, incluindo o leitor de vídeo.
 
+## Compilar o FerrazTV
+Precisa de JDK 21 e do Android SDK.
+
+```
+./gradlew assembleDebug
+```
+
+O APK fica em `app/build/outputs/apk/debug/`. Instalar: `adb connect IP_DA_TV:5555 && adb install -r CAMINHO_DO_APK`.
+
+Estado: compila, mas ainda não foi testado numa TV.
+
 ---
 
 <h1 align="center">Jellyfin for Android TV</h1>
