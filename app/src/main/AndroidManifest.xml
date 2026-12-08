@@ -103,7 +103,6 @@
             android:name=".ui.startup.StartupActivity"
             android:exported="true"
             android:launchMode="singleTask"
-            android:noHistory="true"
             android:windowSoftInputMode="adjustNothing">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
