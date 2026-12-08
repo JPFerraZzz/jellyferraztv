@@ -9,9 +9,9 @@
     <string name="settings_title">Preferências</string>
     <string name="chapters">Capítulos</string>
     <string name="lbl_settings">Preferências</string>
-    <string name="lbl_continue_watching">Continuar a ver</string>
+    <string name="lbl_continue_watching">Continue a ver</string>
     <string name="lbl_next_up">A seguir</string>
-    <string name="lbl_on_now">No ar</string>
+    <string name="lbl_on_now">Em direto agora</string>
     <string name="lbl_views">Visualizações</string>
     <string name="lbl_by_letter">Por letra</string>
     <string name="lbl_suggested">Sugerido</string>

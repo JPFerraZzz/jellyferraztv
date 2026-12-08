@@ -1,3 +1,15 @@
+# jellyferraztv
+
+Fork pessoal do [jellyfin-androidtv](https://github.com/jellyfin/jellyfin-androidtv) (v0.20.2), sob GPL-2.0. Não é um projeto oficial do Jellyfin.
+
+## O que é meu
+Nome FerrazTV, pacote `pt.ferraz.jellyferraztv`, cores roxas, emblema da montanha, splash com crédito e música original, ordem das linhas da home.
+
+## O que vem do original
+Todo o resto, incluindo o leitor de vídeo.
+
+---
+
 <h1 align="center">Jellyfin for Android TV</h1>
 <h3 align="center">Part of the <a href="https://jellyfin.org">Jellyfin Project</a></h3>
 

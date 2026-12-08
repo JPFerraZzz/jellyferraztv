@@ -1,13 +1,13 @@
 <resources>
     <!-- Base Colors -->
-    <color name="jellyfin_blue">#00a4dc</color>
-    <color name="jellyfin_purple">#aa5cc3</color>
-    <color name="midnight_blue">#031A6B</color>
-    <color name="indigo_dye">#033860</color>
-    <color name="spanish_blue">#1E76BA</color>
+    <color name="jellyfin_blue">#8b5cf6</color>
+    <color name="jellyfin_purple">#c084fc</color>
+    <color name="midnight_blue">#2e1065</color>
+    <color name="indigo_dye">#3b1d6e</color>
+    <color name="spanish_blue">#6d28d9</color>
     <color name="grey">#303030</color>
     <color name="grey_light">#4b4b4b</color>
-    <color name="not_quite_black">#101010</color>
+    <color name="not_quite_black">#0b0620</color>
     <color name="black">#000000</color>
     <color name="white">#FFFFFF</color>
     <color name="red">#CC3333</color>
@@ -64,5 +64,5 @@
     <!-- Card Background Color -->
     <color name="lb_basic_card_info_bg_color">@color/grey</color>
 
-    <color name="background_filter">#94101010</color>
+    <color name="background_filter">#940b0620</color>
 </resources>
