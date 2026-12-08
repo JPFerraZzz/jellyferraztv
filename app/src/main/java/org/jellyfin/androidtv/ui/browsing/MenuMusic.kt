@@ -53,13 +53,15 @@ fun FragmentActivity.attachMenuMusic(mediaManager: MediaManager) {
 			}
 
 			try {
+				// Comeca 1,5 s depois de os menus aparecerem
+				delay(1500.milliseconds)
 				while (true) {
-					delay(700.milliseconds)
 					val quiet = playing.isNotEmpty() || mediaManager.isPlayingAudio
 					player?.let {
 						if (quiet && it.isPlaying) it.pause()
 						else if (!quiet && !it.isPlaying) it.start()
 					}
+					delay(700.milliseconds)
 				}
 			} finally {
 				player?.release()

@@ -15,6 +15,10 @@ import timber.log.Timber
 class IntroActivity : FragmentActivity() {
 	private var web: WebView? = null
 
+	private companion object {
+		const val SKIP_TIMEOUT_MS = 2000L
+	}
+
 	@SuppressLint("SetJavaScriptEnabled")
 	override fun onCreate(savedInstanceState: Bundle?) {
 		super.onCreate(savedInstanceState)
@@ -39,15 +43,36 @@ class IntroActivity : FragmentActivity() {
 		web = view
 	}
 
+	// A intro fica com todas as teclas do comando, para nada chegar ao ecra de tras
 	override fun dispatchKeyEvent(event: KeyEvent): Boolean = when (event.keyCode) {
 		KeyEvent.KEYCODE_DPAD_CENTER,
 		KeyEvent.KEYCODE_ENTER,
+		KeyEvent.KEYCODE_NUMPAD_ENTER,
 		KeyEvent.KEYCODE_BACK -> {
-			if (event.action == KeyEvent.ACTION_UP) finish()
+			if (event.action == KeyEvent.ACTION_UP) skip()
 			true
 		}
 
+		KeyEvent.KEYCODE_DPAD_UP,
+		KeyEvent.KEYCODE_DPAD_DOWN,
+		KeyEvent.KEYCODE_DPAD_LEFT,
+		KeyEvent.KEYCODE_DPAD_RIGHT -> true
+
 		else -> super.dispatchKeyEvent(event)
+	}
+
+	private fun skip() {
+		val view = web ?: return finish()
+		// A propria intro desvanece imagem e som e avisa quando acaba
+		view.evaluateJavascript("document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}))", null)
+		// Rede de seguranca se a pagina nao responder
+		view.postDelayed(::finish, SKIP_TIMEOUT_MS)
+	}
+
+	override fun finish() {
+		super.finish()
+		@Suppress("DEPRECATION")
+		overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out)
 	}
 
 	override fun onPause() {
