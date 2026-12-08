@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="pt"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>html,body{margin:0;height:100%;background:#04020c}</style></head><body><script>
+var style=document.createElement("style");
+style.textContent=[
+"@keyframes ftvPulse{50%{opacity:.25}}",
+"#ftv-intro{position:fixed;inset:0;z-index:2147483647;background:#04020c;overflow:hidden;contain:strict;font-family:Segoe UI,Helvetica Neue,Arial,sans-serif;transition:opacity .9s ease}",
+"#ftv-intro .scene{position:absolute;inset:0;overflow:hidden;isolation:isolate}",
+"#ftv-intro.hold .scene,#ftv-intro.hold .scene *{animation-play-state:paused!important}",
+"#ftv-intro .credit{position:absolute;inset:0;z-index:6;pointer-events:none;opacity:0;animation:ftvCr 3.5s linear 4s both}",
+"@keyframes ftvCr{0%{opacity:0}14%,86%{opacity:1}100%{opacity:0}}",
+"#ftv-intro .cdim{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(8,3,24,.5),rgba(3,1,12,.9))}",
+"#ftv-intro .ct{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;padding:0 4vw}",
+"#ftv-intro .c1{display:block;font:600 clamp(13px,1.9vw,26px)/1 system-ui,sans-serif;letter-spacing:.45em;text-transform:uppercase;color:#c4b5fd;opacity:0;animation:ftvCr1 1.3s ease-out 4.3s both}",
+"@keyframes ftvCr1{0%{opacity:0;transform:translateY(14px)}100%{opacity:1;transform:none}}",
+"#ftv-intro .c2{display:block;margin-top:2.4vmin;font:800 clamp(44px,9.5vw,160px)/1.05 system-ui,sans-serif;letter-spacing:.02em;background:linear-gradient(180deg,#fff 0%,#e9d5ff 45%,#a78bfa 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;filter:drop-shadow(0 0 26px rgba(139,92,246,.8));opacity:0;animation:ftvCr2 1.6s cubic-bezier(.2,.8,.2,1) 4.7s both}",
+"@keyframes ftvCr2{0%{opacity:0;transform:translateY(26px) scale(.94)}100%{opacity:1;transform:none}}",
+"#ftv-intro .c3{display:block;height:3px;width:min(46vw,640px);margin:3.2vmin auto 0;border-radius:3px;background:linear-gradient(90deg,transparent,#a78bfa,#f5eaff,#a78bfa,transparent);transform:scaleX(0);animation:ftvCr3 1.2s ease-out 5.5s both}",
+"@keyframes ftvCr3{to{transform:scaleX(1)}}",
+"#ftv-intro.out{opacity:0;pointer-events:none}",
+"#ftv-intro .sky{position:absolute;inset:0;background:linear-gradient(180deg,#03010a 0%,#0c0624 45%,#1d0f4f 70%,#3b1a7a 100%);opacity:0;animation:ftvFadeIn 1s ease .05s forwards}",
+"#ftv-intro .stars{position:absolute;left:0;right:0;top:0;height:64%}",
+"#ftv-intro .stars i{position:absolute;border-radius:50%;background:#fff;opacity:0;animation:ftvTwinkle 2.6s ease-in-out infinite alternate}",
+"#ftv-intro .aurora{position:absolute;left:-20%;right:-20%;top:4%;height:44%;background:radial-gradient(ellipse at 30% 55%,rgba(168,85,247,.38),rgba(168,85,247,0) 60%),radial-gradient(ellipse at 72% 45%,rgba(94,234,212,.14),rgba(94,234,212,0) 58%);opacity:0;animation:ftvFadeIn 2s ease .4s forwards,ftvDrift 12s ease-in-out .4s forwards}",
+"#ftv-intro .cam{position:absolute;inset:0;transform-origin:50% 66%;animation:ftvCam 6.4s cubic-bezier(.45,0,.3,1) forwards}",
+"#ftv-intro .glowH{position:absolute;left:0;right:0;top:30%;height:60%;background:radial-gradient(ellipse at 50% 64%,rgba(233,213,255,.55),rgba(168,85,247,.28) 22%,rgba(168,85,247,0) 55%);opacity:0;animation:ftvFadeIn 1.4s ease .3s forwards}",
+"#ftv-intro .lyr{position:absolute;inset:0;transform-origin:50% 66%;will-change:transform}",
+"#ftv-intro .lyr svg{position:absolute;inset:0;width:100%;height:100%}",
+"#ftv-intro .far{animation:ftvFar 4s cubic-bezier(.65,0,.3,1) .3s both}",
+"#ftv-intro .mid{animation:ftvMid 3.9s cubic-bezier(.7,0,.3,1) .3s both}",
+"#ftv-intro .near{animation:ftvNear 3.8s cubic-bezier(.75,0,.35,1) .3s both}",
+"#ftv-intro .fogA{position:absolute;left:-10%;right:-10%;top:52%;height:26%;background:radial-gradient(ellipse at 50% 50%,rgba(196,170,255,.26),rgba(196,170,255,0) 68%);opacity:0;animation:ftvFadeIn 1.4s ease .6s forwards,ftvFog 9s ease-in-out infinite alternate}",
+"#ftv-intro .stage{position:absolute;inset:0;transform-origin:50% 66%;opacity:0;animation:ftvStage 3.8s cubic-bezier(.65,0,.25,1) .3s both}",
+"#ftv-intro .stage svg.gnd{position:absolute;inset:0;width:100%;height:100%}",
+"#ftv-intro .hero{position:absolute;left:50%;bottom:7vh;height:44vh;width:28.7vh;margin-left:-14.35vh;animation:ftvHeroOut .5s ease-in 6.1s forwards}",
+"#ftv-intro .hero .breathe{animation:ftvBreathe 3.4s ease-in-out infinite}",
+"#ftv-intro .hero .hoodB,#ftv-intro .hero .hoodF{transform-box:view-box;transform-origin:150px 184px;transform:scale(.88,.22);animation:ftvHood .8s cubic-bezier(.3,1.35,.5,1) 4.45s forwards}",
+"#ftv-intro .hero .armL{transform-box:view-box;transform-origin:110px 172px;animation:ftvArmL 2s linear 4s forwards}",
+"#ftv-intro .hero .armR{transform-box:view-box;transform-origin:190px 172px;animation:ftvArmR 2s linear 4s forwards}",
+"#ftv-intro .hero .lace{transform-box:view-box;animation:ftvSway 2.4s ease-in-out infinite alternate}",
+"#ftv-intro .hero .l1{transform-origin:140px 172px}",
+"#ftv-intro .hero .l2{transform-origin:160px 172px;animation-delay:-1.2s}",
+"#ftv-intro .hero .eyes{transform-box:view-box;transform-origin:150px 116px;animation:ftvBlink 3.6s ease-in-out 1.6s infinite}",
+"#ftv-intro .hero .shade{opacity:0;animation:ftvTo96 .5s ease 4.9s forwards}",
+"#ftv-intro .hero .glow{opacity:0;animation:ftvGlowEyes .8s ease 5.3s forwards}",
+"#ftv-intro .spd{position:absolute;left:50%;top:66%;width:64vmax;height:2px;transform-origin:0 50%;background:linear-gradient(90deg,rgba(216,180,254,0),rgba(233,213,255,.85));opacity:0;animation:ftvSpd var(--d) cubic-bezier(.2,.6,.4,1) var(--t) 3}",
+"#ftv-intro .ring{position:absolute;left:50%;top:60vh;width:18vmin;height:18vmin;margin:-9vmin 0 0 -9vmin;border-radius:50%;border:3px solid rgba(240,230,255,.95);opacity:0;transform:scale(.1);animation:ftvRing 1.7s cubic-bezier(.12,.7,.2,1) forwards}",
+"#ftv-intro .r1{animation-delay:6s}",
+"#ftv-intro .r2{animation-delay:6.14s}",
+"#ftv-intro .r3{animation-delay:6.28s}",
+"#ftv-intro .flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 58%,#fff 0,rgba(237,233,254,.95) 20%,rgba(168,85,247,0) 64%);opacity:0;animation:ftvFlash 1.3s ease-out 6s forwards}",
+"#ftv-intro .sp{position:absolute;left:50%;top:60vh;width:0;height:0}",
+"#ftv-intro .sp.b{top:38vh}",
+"#ftv-intro .sp u{position:absolute;left:0;top:0;width:5px;height:5px;margin:-2px;border-radius:50%;background:#f5d0fe;box-shadow:0 0 10px 3px rgba(216,180,254,.85);opacity:0;animation:ftvSpark var(--d) cubic-bezier(.1,.7,.3,1) var(--t) forwards}",
+"#ftv-intro .card{position:absolute;inset:0;opacity:0;animation:ftvFadeIn .5s ease 6.05s forwards}",
+"#ftv-intro .cbg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 78%,#4a1f96 0,#1a0c45 38%,#06031a 78%)}",
+"#ftv-intro .beams{position:absolute;inset:0;opacity:0;animation:ftvFadeIn 1s ease 6.2s forwards}",
+"#ftv-intro .bm{position:absolute;bottom:-4vh;width:24vmin;height:135vh;margin-left:-12vmin;transform-origin:50% 100%;background:linear-gradient(to top,rgba(233,213,255,.62),rgba(216,180,254,.2) 55%,rgba(216,180,254,0));clip-path:polygon(0 0,100% 0,58% 100%,42% 100%);will-change:transform}",
+"#ftv-intro .b1{left:14%;--r1:-12deg;--r2:34deg;animation:ftvBeam 5.4s ease-in-out 6.1s infinite alternate}",
+"#ftv-intro .b2{left:38%;--r1:26deg;--r2:-16deg;animation:ftvBeam 6.2s ease-in-out 6.1s infinite alternate}",
+"#ftv-intro .b3{left:62%;--r1:-26deg;--r2:18deg;animation:ftvBeam 5.8s ease-in-out 6.1s infinite alternate}",
+"#ftv-intro .b4{left:86%;--r1:12deg;--r2:-34deg;animation:ftvBeam 5s ease-in-out 6.1s infinite alternate}",
+"#ftv-intro .monument{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;pointer-events:none}",
+"#ftv-intro .emblem{width:44vmin;height:33vmin;overflow:visible}",
+"#ftv-intro .emblem .ol{stroke-dasharray:1;stroke-dashoffset:1;animation:ftvDraw 1.3s cubic-bezier(.4,0,.2,1) 6.3s forwards}",
+"#ftv-intro .emblem .fc{opacity:0;animation:ftvFadeIn .8s ease 7.2s forwards}",
+"#ftv-intro .emblem .cap{opacity:0;animation:ftvFadeIn .6s ease 7.6s forwards}",
+"#ftv-intro .emblem .fig{transform-box:view-box;transform-origin:330px 160px;transform:scale(0);animation:ftvPop .5s cubic-bezier(.3,1.6,.5,1) 8s forwards}",
+"#ftv-intro .emblem .fe{opacity:0;animation:ftvFadeIn .5s ease 8.4s forwards}",
+"#ftv-intro .logo{position:relative;display:flex;overflow:hidden;margin-top:1vmin;font:900 clamp(40px,9.5vw,160px)/1.1 Montserrat,Poppins,Segoe UI,Arial Black,Arial,sans-serif;letter-spacing:.08em;padding:0 .16em .14em .1em;transform:perspective(900px) rotateX(14deg)}",
+"#ftv-intro .logo span{display:inline-block;color:#f5eaff;text-shadow:1px 1px 0 #7c3aed,2px 2px 0 #7c3aed,3px 3px 0 #6d28d9,4px 4px 0 #6d28d9,5px 5px 0 #5b21b6,6px 6px 0 #5b21b6,7px 7px 0 #4c1d95,8px 8px 0 #4c1d95,0 0 36px rgba(168,85,247,.55);transform:translate3d(0,115%,0);animation:ftvRise .85s cubic-bezier(.2,.9,.15,1) forwards;animation-delay:calc(var(--i)*.07s + 7.4s)}",
+"#ftv-intro .logo span.t{color:#fff}",
+"#ftv-intro .shine{position:absolute;top:0;bottom:0;left:0;width:12%;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.7),rgba(255,255,255,0));transform:translate3d(-150%,0,0) skewX(-18deg);animation:ftvShine 1.2s ease-in-out 8.8s forwards}",
+"#ftv-intro .rule{margin-top:2vmin;height:2px;width:46vmin;background:linear-gradient(90deg,transparent,#d8b4fe,transparent);transform:scaleX(0);animation:ftvScaleX 1s cubic-bezier(.2,.8,.2,1) 8.6s forwards}",
+"#ftv-intro .sub{margin-top:2vmin;font-size:clamp(11px,1.5vw,22px);letter-spacing:.55em;padding-left:.55em;color:#e9d5ff;opacity:0;animation:ftvFadeIn 1s ease 8.9s forwards}",
+"#ftv-intro .ui{position:absolute;right:3vw;bottom:4vh;display:flex;gap:10px;opacity:0;animation:ftvFadeIn .6s ease 1s forwards}",
+"#ftv-intro .ui button{font:600 13px Segoe UI,Arial,sans-serif;color:#e9d5ff;background:rgba(124,58,237,.28);border:1px solid rgba(216,180,254,.4);border-radius:999px;padding:8px 16px;cursor:pointer}",
+"#ftv-intro .ui button:hover{background:rgba(124,58,237,.6)}",
+"#ftv-intro .snd{display:none}",
+"#ftv-intro.need .snd{display:inline-block}",
+"@keyframes ftvFadeIn{to{opacity:1}}",
+"@keyframes ftvTwinkle{0%{opacity:.12}100%{opacity:1}}",
+"@keyframes ftvDrift{from{transform:translate3d(-4%,0,0)}to{transform:translate3d(4%,0,0)}}",
+"@keyframes ftvFog{from{transform:translate3d(-4%,0,0)}to{transform:translate3d(4%,0,0)}}",
+"@keyframes ftvCam{0%{transform:scale(1)}66%{transform:scale(1)}94%{transform:scale(1.5) translate3d(0,1vh,0)}100%{transform:scale(1.65) translate3d(0,2vh,0)}}",
+"@keyframes ftvFar{from{transform:scale(1)}to{transform:scale(1.5)}}",
+"@keyframes ftvMid{from{transform:scale(1)}to{transform:scale(2.7)}}",
+"@keyframes ftvNear{0%{transform:scale(1);opacity:1}80%{opacity:1}100%{transform:scale(6.5);opacity:0}}",
+"@keyframes ftvStage{0%{transform:scale(.1);opacity:0}25%{opacity:1}100%{transform:scale(1);opacity:1}}",
+"@keyframes ftvSpd{0%{opacity:0;transform:rotate(var(--a)) translateX(4vmax) scaleX(.03)}25%{opacity:.9}100%{opacity:0;transform:rotate(var(--a)) translateX(38vmax) scaleX(1)}}",
+"@keyframes ftvHeroOut{to{opacity:0}}",
+"@keyframes ftvBreathe{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-2px,0)}}",
+"@keyframes ftvHood{from{transform:scale(.88,.22)}to{transform:scale(1,1)}}",
+"@keyframes ftvArmL{0%{transform:rotate(0);animation-timing-function:cubic-bezier(.3,.7,.3,1)}30%{transform:rotate(146deg);animation-timing-function:ease-in-out}62%{transform:rotate(152deg);animation-timing-function:cubic-bezier(.4,0,.3,1)}100%{transform:rotate(10deg)}}",
+"@keyframes ftvArmR{0%{transform:rotate(0);animation-timing-function:cubic-bezier(.3,.7,.3,1)}30%{transform:rotate(-146deg);animation-timing-function:ease-in-out}62%{transform:rotate(-152deg);animation-timing-function:cubic-bezier(.4,0,.3,1)}100%{transform:rotate(-10deg)}}",
+"@keyframes ftvSway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}",
+"@keyframes ftvBlink{0%,90%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}",
+"@keyframes ftvTo96{to{opacity:.96}}",
+"@keyframes ftvGlowEyes{0%{opacity:0}20%{opacity:1}35%{opacity:.35}55%{opacity:1}100%{opacity:1}}",
+"@keyframes ftvRing{0%{opacity:.95;transform:scale(.1)}100%{opacity:0;transform:scale(9)}}",
+"@keyframes ftvFlash{0%{opacity:0}10%{opacity:1}100%{opacity:0}}",
+"@keyframes ftvSpark{0%{opacity:1;transform:translate3d(0,0,0) scale(1)}100%{opacity:0;transform:translate3d(var(--x),var(--y),0) scale(.3)}}",
+"@keyframes ftvBeam{from{transform:rotate(var(--r1))}to{transform:rotate(var(--r2))}}",
+"@keyframes ftvDraw{to{stroke-dashoffset:0}}",
+"@keyframes ftvPop{to{transform:scale(1)}}",
+"@keyframes ftvRise{to{transform:translate3d(0,0,0)}}",
+"@keyframes ftvShine{to{transform:translate3d(950%,0,0) skewX(-18deg)}}",
+"@keyframes ftvScaleX{to{transform:scaleX(1)}}"
+].join('\n');
+document.head.appendChild(style);
+
+function intro(){
+  var de=document.documentElement;
+  if(de.classList.contains('ftv-introing')||document.getElementById('ftv-intro')) return;
+  try{ if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches) return; }catch(e){}
+  var o=document.createElement('div'); o.id='ftv-intro';
+  var word='FERRAZTV', L='', i;
+  for(i=0;i<word.length;i++){ L+='<span class="'+(i>=6?'t':'')+'" style="--i:'+i+'">'+word[i]+'</span>'; }
+  var stars='';
+  for(i=0;i<44;i++){ var sz=(1+Math.random()*2.2).toFixed(1); stars+='<i style="left:'+(Math.random()*100).toFixed(1)+'%;top:'+(Math.random()*100).toFixed(1)+'%;width:'+sz+'px;height:'+sz+'px;animation-delay:'+(Math.random()*2.6).toFixed(2)+'s"></i>'; }
+  function sparks(cls,n,t0,dmin,dmax){
+    var h='<div class="sp '+cls+'">';
+    for(var k=0;k<n;k++){ var a=Math.random()*6.2832, d=dmin+Math.random()*(dmax-dmin);
+      h+='<u style="--x:'+(Math.cos(a)*d).toFixed(1)+'vmin;--y:'+(Math.sin(a)*d).toFixed(1)+'vmin;--d:'+(1.2+Math.random()*1.1).toFixed(2)+'s;--t:'+(t0+Math.random()*.35).toFixed(2)+'s"></u>'; }
+    return h+'</div>';
+  }
+  var spd='';
+  for(i=0;i<30;i++){ spd+='<i class="spd" style="--a:'+(Math.random()*360).toFixed(0)+'deg;--d:'+(.5+Math.random()*.3).toFixed(2)+'s;--t:'+(.9+Math.random()*.8).toFixed(2)+'s"></i>'; }
+  var trees='';
+  for(i=0;i<26;i++){ var tx=i*64+Math.random()*30, th=46+Math.random()*34; trees+='<path d="M'+tx.toFixed(0)+' '+(780-th).toFixed(0)+' L'+(tx-13).toFixed(0)+' 785 L'+(tx+13).toFixed(0)+' 785Z" fill="#05020f"/>'; }
+  var far='<div class="lyr far"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="ftvM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2587"/><stop offset="1" stop-color="#120a30"/></linearGradient></defs><path d="M0 600 L200 500 L380 540 L560 430 L700 300 L760 230 L800 130 L840 230 L900 300 L1040 430 L1220 540 L1400 480 L1600 560 L1600 900 L0 900Z" fill="url(#ftvM)"/><path d="M800 130 L840 230 L900 300 L1040 430 L1220 540" fill="none" stroke="#c084fc" stroke-width="3" opacity=".5"/><path d="M800 130 L760 230 L785 215 L800 245 L822 212 L840 230Z" fill="#ede9fe" opacity=".95"/></svg></div>';
+  var mid='<div class="lyr mid"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><path d="M0 700 L180 620 L320 660 L520 560 L700 650 L900 590 L1100 670 L1300 600 L1450 650 L1600 610 L1600 900 L0 900Z" fill="#170c3d"/></svg></div>';
+  var near='<div class="lyr near"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><path d="M0 770 L150 720 L300 750 L480 710 L640 770 L820 735 L1000 785 L1200 725 L1380 770 L1600 735 L1600 900 L0 900Z" fill="#0b0522"/>'+trees+'</svg></div>';
+  var hero='<svg class="hero" viewBox="0 0 300 460" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="ftvEye"><stop offset="0" stop-color="#d8b4fe" stop-opacity=".85"/><stop offset="1" stop-color="#a855f7" stop-opacity="0"/></radialGradient></defs><g class="breathe">'
+   +'<path d="M112 300 L188 300 L198 456 L156 456 L150 346 L144 456 L102 456 Z" fill="#150d2b"/>'
+   +'<path class="hoodB" d="M96 128 Q96 54 150 52 Q204 54 204 128 Q204 172 172 178 L128 178 Q96 172 96 128 Z" fill="#2b1a55"/>'
+   +'<path d="M96 170 Q150 148 204 170 L224 306 L76 306 Z" fill="#3a2478"/>'
+   +'<path d="M204 170 L224 306" stroke="#d8b4fe" stroke-width="3" stroke-linecap="round" opacity=".55" fill="none"/>'
+   +'<path d="M118 256 L182 256 L192 292 L108 292 Z" fill="#2e1c63"/>'
+   +'<path class="lace l1" d="M140 172 L137 214" stroke="#ede9fe" stroke-width="2.4" stroke-linecap="round" fill="none"/>'
+   +'<path class="lace l2" d="M160 172 L163 218" stroke="#ede9fe" stroke-width="2.4" stroke-linecap="round" fill="none"/>'
+   +'<circle cx="150" cy="112" r="33" fill="#f1d3b6"/>'
+   +'<path d="M116 108 Q118 68 150 66 Q183 68 184 108 Q172 86 150 86 Q128 86 116 108 Z" fill="#241447"/>'
+   +'<g class="eyes"><ellipse cx="138" cy="116" rx="3.2" ry="4.2" fill="#1b1230"/><ellipse cx="162" cy="116" rx="3.2" ry="4.2" fill="#1b1230"/></g>'
+   +'<ellipse class="shade" cx="150" cy="112" rx="42" ry="44" fill="#07030f"/>'
+   +'<g class="glow"><circle cx="138" cy="116" r="13" fill="url(#ftvEye)"/><circle cx="162" cy="116" r="13" fill="url(#ftvEye)"/><ellipse cx="138" cy="116" rx="5.2" ry="3.4" fill="#f5eaff"/><ellipse cx="162" cy="116" rx="5.2" ry="3.4" fill="#f5eaff"/></g>'
+   +'<path class="hoodF" fill-rule="evenodd" d="M92 128 Q92 48 150 46 Q208 48 208 128 Q208 180 170 186 L130 186 Q92 180 92 128 Z M121 120 Q121 82 150 80 Q179 82 179 120 Q179 152 150 154 Q121 152 121 120 Z" fill="#43298c"/>'
+   +'<g class="armL"><line x1="110" y1="172" x2="84" y2="252" stroke="#3a2478" stroke-width="24" stroke-linecap="round"/><circle cx="84" cy="254" r="11" fill="#f1d3b6"/></g>'
+   +'<g class="armR"><line x1="190" y1="172" x2="216" y2="252" stroke="#3a2478" stroke-width="24" stroke-linecap="round"/><circle cx="216" cy="254" r="11" fill="#f1d3b6"/></g>'
+   +'</g></svg>';
+  var gnd='<svg class="gnd" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><path d="M0 900 L0 790 Q400 745 800 760 Q1200 745 1600 790 L1600 900Z" fill="#07031a"/></svg>';
+  var emblem='<svg class="emblem" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="ftvLf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9d5ff"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient><linearGradient id="ftvRf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#3b0f8c"/></linearGradient></defs>'
+   +'<g class="fc"><path d="M10 270 L120 150 L200 270Z" fill="#5b21b6"/><path d="M250 270 L330 160 L395 270Z" fill="#4c1d95"/><path d="M70 270 L200 40 L200 270Z" fill="url(#ftvLf)"/><path d="M200 40 L330 270 L200 270Z" fill="url(#ftvRf)"/></g>'
+   +'<path class="cap" d="M200 40 L168 98 L186 88 L200 108 L216 86 L232 98Z" fill="#fff"/>'
+   +'<path class="ol" pathLength="1" d="M10 270 L120 150 L200 270 M70 270 L200 40 L330 270 M250 270 L330 160 L395 270 M10 270 L395 270" fill="none" stroke="#f5eaff" stroke-width="3" stroke-linejoin="round"/>'
+   +'</svg>';
+  var beams='<div class="beams"><i class="bm b1"></i><i class="bm b2"></i><i class="bm b3"></i><i class="bm b4"></i></div>';
+  o.innerHTML='<div class="scene"><div class="sky"></div><div class="stars">'+stars+'</div><div class="aurora"></div>'
+   +'<div class="cam"><div class="glowH"></div>'+far+mid+'<div class="fogA"></div>'+near+'<div class="stage">'+gnd+'</div><i class="ring r1"></i><i class="ring r2"></i><i class="ring r3"></i></div>'
+   +spd+'<div class="flash"></div>'+sparks('a',34,6,18,52)
+   +'<div class="card"><div class="cbg"></div><div class="stars">'+stars+'</div>'+beams+'<div class="monument">'+emblem+'<div class="logo">'+L+'<div class="shine"></div></div><div class="rule"></div><div class="sub">O TEU CINEMA EM CASA</div></div>'+sparks('b',26,7.1,14,38)+'</div>'
+   +'</div><div class="credit"><div class="cdim"></div><div class="ct"><span class="c1">Programa desenvolvido por</span><span class="c2">João Ferraz</span><i class="c3"></i></div></div><div class="ui"><button class="snd" type="button">Ativar som</button><button class="skip" type="button">Saltar</button></div>';
+  de.classList.add('ftv-introing');
+  de.appendChild(o);
+
+  var t0=performance.now(), ctx=null, started=false, done=false, masterG=null;
+  var P=4.1, HOLD=3.4;
+  function er(){ return Math.min(10.4+HOLD,(performance.now()-t0)/1000); }
+  function ed(){ var e=er(); return e<=P?e:(e<=P+HOLD?P:e-HOLD); }
+  setTimeout(function(){ o.classList.add('hold'); },P*1000);
+  setTimeout(function(){ o.classList.remove('hold'); },(P+HOLD)*1000);
+
+  function music(c,from,fr){
+    var base=c.currentTime+.06;
+    function R(t){ return t>=100?t-100:(t<=P?t:t+HOLD); }
+    function T(t){ return base+Math.max(0,R(t)-fr); }
+    var master=c.createGain(), comp=c.createDynamicsCompressor();
+    master.gain.setValueAtTime(.0001,base); master.gain.linearRampToValueAtTime(.5,base+.9);
+    var tEnd=T(10.9); master.gain.setValueAtTime(.5,tEnd); master.gain.linearRampToValueAtTime(.0001,tEnd+1.1);
+    master.connect(comp); comp.connect(c.destination); masterG=master;
+    var dl=c.createDelay(1), fb=c.createGain(), lp=c.createBiquadFilter(), wet=c.createGain();
+    dl.delayTime.value=.34; fb.gain.value=.38; lp.type='lowpass'; lp.frequency.value=2400; wet.gain.value=.5;
+    dl.connect(lp); lp.connect(fb); fb.connect(dl); lp.connect(wet); wet.connect(master);
+    function pad(freqs,a,b,vol){
+      if(b<=from) return;
+      var s=Math.max(a,from), st=T(s), dur=Math.max(b-s,1.4), atk=Math.min(1.3,dur*.5);
+      var f=c.createBiquadFilter(); f.type='lowpass'; f.frequency.value=1500; f.connect(master);
+      var snd=c.createGain(); snd.gain.value=.3; f.connect(snd); snd.connect(dl);
+      freqs.forEach(function(fr){ [-7,7].forEach(function(dt){
+        var os=c.createOscillator(), g=c.createGain(); os.type='triangle'; os.frequency.value=fr; os.detune.value=dt;
+        g.gain.setValueAtTime(.0001,st); g.gain.linearRampToValueAtTime(vol/freqs.length,st+atk); g.gain.setValueAtTime(vol/freqs.length,st+dur); g.gain.exponentialRampToValueAtTime(.0001,st+dur+1.1);
+        os.connect(g); g.connect(f); os.start(st); os.stop(st+dur+1.2);
+      }); });
+    }
+    function bell(fr,t,vol){
+      if(R(t)<fr-.05) return;
+      var st=T(t), o1=c.createOscillator(), o2=c.createOscillator(), g1=c.createGain(), g2=c.createGain();
+      o1.type='sine'; o1.frequency.value=fr; o2.type='sine'; o2.frequency.value=fr*2.76;
+      g1.gain.setValueAtTime(.0001,st); g1.gain.linearRampToValueAtTime(vol,st+.008); g1.gain.exponentialRampToValueAtTime(.0001,st+2);
+      g2.gain.setValueAtTime(.0001,st); g2.gain.linearRampToValueAtTime(vol*.25,st+.005); g2.gain.exponentialRampToValueAtTime(.0001,st+.5);
+      o1.connect(g1); o2.connect(g2); g1.connect(master); g1.connect(dl); g2.connect(master);
+      o1.start(st); o2.start(st); o1.stop(st+2.1); o2.stop(st+.6);
+    }
+    var nb=c.createBuffer(1,c.sampleRate*3,c.sampleRate), nd=nb.getChannelData(0), q;
+    for(q=0;q<nd.length;q++) nd[q]=Math.random()*2-1;
+    function noise(t,dur,f0,f1,vol,type,qq){
+      if(t+dur<from) return;
+      var st=T(Math.max(t,from)), s=c.createBufferSource(), f=c.createBiquadFilter(), g=c.createGain();
+      s.buffer=nb; f.type=type; f.Q.value=qq||1; f.frequency.setValueAtTime(f0,st); f.frequency.exponentialRampToValueAtTime(f1,st+dur);
+      g.gain.setValueAtTime(.0001,st); g.gain.linearRampToValueAtTime(vol,st+dur*.8); g.gain.linearRampToValueAtTime(.0001,st+dur);
+      s.connect(f); f.connect(g); g.connect(master); s.start(st); s.stop(st+dur+.05);
+    }
+    function crash(t,dur,vol){
+      if(t+dur<from) return;
+      var st=T(Math.max(t,from)), s=c.createBufferSource(), f=c.createBiquadFilter(), g=c.createGain();
+      s.buffer=nb; f.type='highpass'; f.frequency.value=5200; f.Q.value=.7;
+      g.gain.setValueAtTime(vol,st); g.gain.exponentialRampToValueAtTime(.0001,st+dur);
+      s.connect(f); f.connect(g); g.connect(master); s.start(st); s.stop(st+dur+.05);
+    }
+    function timp(t,vol){
+      if(t<from-.1) return;
+      var st=T(t), os=c.createOscillator(), g=c.createGain();
+      os.type='sine'; os.frequency.setValueAtTime(100,st); os.frequency.exponentialRampToValueAtTime(52,st+.28);
+      g.gain.setValueAtTime(.0001,st); g.gain.linearRampToValueAtTime(vol,st+.01); g.gain.exponentialRampToValueAtTime(.0001,st+.7);
+      os.connect(g); g.connect(master); os.start(st); os.stop(st+.75);
+    }
+    function boom(t){
+      if(t<from-.1) return;
+      var st=T(t), os=c.createOscillator(), g=c.createGain();
+      os.type='sine'; os.frequency.setValueAtTime(110,st); os.frequency.exponentialRampToValueAtTime(34,st+1);
+      g.gain.setValueAtTime(.0001,st); g.gain.linearRampToValueAtTime(.95,st+.02); g.gain.exponentialRampToValueAtTime(.0001,st+1.8);
+      os.connect(g); g.connect(master); os.start(st); os.stop(st+1.9);
+    }
+    function rumble(a,b){
+      if(b<=from) return;
+      var s=Math.max(a,from), st=T(s), en=T(b), os=c.createOscillator(), g=c.createGain();
+      os.type='sine'; os.frequency.setValueAtTime(38,st); os.frequency.linearRampToValueAtTime(78,en);
+      g.gain.setValueAtTime(.0001,st); g.gain.linearRampToValueAtTime(.22,en-.2); g.gain.linearRampToValueAtTime(.0001,en+.3);
+      os.connect(g); g.connect(master); os.start(st); os.stop(en+.4);
+    }
+    function brass(freqs,t,dur,vol){
+      if(t+dur<from) return;
+      var st=T(Math.max(t,from)), d=Math.max(dur,.12);
+      var f=c.createBiquadFilter(); f.type='lowpass'; f.Q.value=1.2; f.frequency.setValueAtTime(900,st); f.frequency.linearRampToValueAtTime(3200,st+.22);
+      var snd=c.createGain(); snd.gain.value=.28; f.connect(master); f.connect(snd); snd.connect(dl);
+      freqs.forEach(function(fr){ [-6,6].forEach(function(dt){
+        var os=c.createOscillator(), g=c.createGain(); os.type='sawtooth'; os.frequency.value=fr; os.detune.value=dt;
+        if(d>.8){ var lf=c.createOscillator(), lg=c.createGain(); lf.frequency.value=5.5; lg.gain.value=9; lf.connect(lg); lg.connect(os.detune); lf.start(st+.3); lf.stop(st+d+.6); }
+        g.gain.setValueAtTime(.0001,st); g.gain.linearRampToValueAtTime(vol/freqs.length,st+.06); g.gain.setValueAtTime(vol/freqs.length,st+d); g.gain.exponentialRampToValueAtTime(.0001,st+d+.5);
+        os.connect(g); g.connect(f); os.start(st); os.stop(st+d+.6);
+      }); });
+    }
+    pad([73.42,110,146.83],0,4.2,.24);
+    pad([146.83,220,261.63,329.63],.4,5.2,.2);
+    noise(.5,3.5,180,6500,.3,'bandpass',1.1);
+    rumble(.5,4.2);
+    noise(4.5,.4,1400,5200,.12,'bandpass',2); noise(4.85,.45,900,3600,.12,'bandpass',2);
+    pad([110,164.81,220,277.18],4.0,8.6,.26);
+    bell(1174.66,104.7,.09); bell(1760,105.05,.08); bell(2349.32,105.7,.07); bell(1568,106.4,.06);
+    bell(1174.66,5.35,.09); bell(1760,5.45,.07);
+    var n;
+    for(n=0;n<9;n++) timp(5.05+n*.11,.22+n*.045);
+    noise(5.3,.8,3000,9000,.26,'highpass',.7);
+    boom(6.05); timp(6.05,.9); crash(6.05,2.4,.34);
+    pad([146.83,220,293.66,369.99,440,587.33],6.05,9.9,.5);
+    pad([73.42,110],6.05,10.6,.38);
+    brass([220],6.15,.14,.5); brass([293.66],6.3,.14,.5); brass([369.99],6.45,.14,.5); brass([440],6.6,.14,.55);
+    brass([587.33,440,369.99],6.8,1.5,.7);
+    brass([659.25],8.4,.22,.5); brass([739.99],8.65,.22,.5); brass([880],8.9,.3,.55);
+    brass([1174.66,587.33,440,739.99],9.25,1.5,.75);
+    var sp=[1174.66,1479.98,1760,1479.98,1318.5,1760,2093,1760,1479.98,1174.66];
+    for(n=0;n<10;n++) bell(sp[n],7.3+n*.22,.06);
+    setTimeout(function(){ try{c.close();}catch(e){} },15000+HOLD*1000);
+  }
+
+  function go(){ if(started||!ctx||done) return; started=true; try{ music(ctx,ed(),er()); }catch(e){} o.classList.remove('need'); }
+  function gesture(){ if(!ctx||started||er()>10+HOLD) return; try{ ctx.resume().then(function(){ if(ctx.state==='running') go(); }).catch(function(){}); }catch(e){} }
+  try{
+    var AC=window.AudioContext||window.webkitAudioContext;
+    if(AC){ ctx=new AC(); setTimeout(function(){ if(!ctx||done) return; if(ctx.state==='running') go(); else o.classList.add('need'); },80); }
+  }catch(e){}
+  var evs=['pointerdown','keydown','touchstart'];
+  evs.forEach(function(ev){ document.addEventListener(ev,gesture,true); });
+
+  function cleanup(){
+    evs.forEach(function(ev){ document.removeEventListener(ev,gesture,true); });
+    document.removeEventListener('keydown',onKey,true);
+    try{ o.remove(); }catch(e){}
+    de.classList.remove('ftv-introing');
+  }
+  function end(){
+    if(done) return; done=true;
+    o.classList.add('out');
+    if(masterG&&ctx){ try{ var n2=ctx.currentTime; masterG.gain.cancelScheduledValues(n2); masterG.gain.setValueAtTime(Math.max(.0001,masterG.gain.value),n2); masterG.gain.linearRampToValueAtTime(.0001,n2+.7); }catch(e){} }
+    setTimeout(cleanup,1000);
+  }
+  function onKey(e){ if(e.key==='Escape'||e.key==='Enter'||e.key===' '){ e.preventDefault(); end(); } }
+  document.addEventListener('keydown',onKey,true);
+  var sk=o.querySelector('.skip'); if(sk) sk.addEventListener('click',function(e){ e.stopPropagation(); end(); });
+  setTimeout(end,(11+HOLD)*1000);
+  setTimeout(function(){ if(!done){ done=true; cleanup(); } },(13.5+HOLD)*1000);
+}
+
+intro();
+// avisa a app quando a intro termina
+function fim(){ location.href='ftv://fim'; }
+if(!document.getElementById('ftv-intro')) fim();
+else new MutationObserver(function(){ if(!document.getElementById('ftv-intro')) fim(); }).observe(document.documentElement,{childList:true});
+</script></body></html>

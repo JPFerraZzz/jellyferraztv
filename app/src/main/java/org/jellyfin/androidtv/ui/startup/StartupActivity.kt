@@ -18,7 +18,6 @@ import androidx.lifecycle.lifecycleScope
 import androidx.work.WorkManager
 import androidx.work.await
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.first
@@ -53,7 +52,6 @@ import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import timber.log.Timber
 import java.util.UUID
-import kotlin.time.Duration.Companion.seconds
 
 class StartupActivity : FragmentActivity() {
 	companion object {
@@ -99,6 +97,11 @@ class StartupActivity : FragmentActivity() {
 
 		if (!intent.getBooleanExtra(EXTRA_HIDE_SPLASH, false)) showSplash()
 
+		// Intro so quando a app e aberta pelo ecra inicial. O arranque continua quando ela fecha.
+		if (savedInstanceState == null && intent.action == Intent.ACTION_MAIN) {
+			startActivity(Intent(this, IntroActivity::class.java))
+		}
+
 		// Ensure basic permissions
 		networkPermissionsRequester.launch(arrayOf(Manifest.permission.INTERNET, Manifest.permission.ACCESS_NETWORK_STATE))
 	}
@@ -124,7 +127,6 @@ class StartupActivity : FragmentActivity() {
 				Timber.i("CurrentUser changed to ${currentUser?.id} while waiting for startup.")
 
 				lifecycleScope.launch {
-					delay(3.seconds)
 					openNextActivity()
 				}
 			} else {
