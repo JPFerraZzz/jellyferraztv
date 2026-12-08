@@ -71,6 +71,11 @@ android {
 		}
 
 		debug {
+			// FerrazTV: otimizado, porque numa TV fraca a versao "debuggable" arrasta
+			isDebuggable = false
+			isMinifyEnabled = true
+			proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+
 			// Use different application id to run release and debug at the same time
 			applicationIdSuffix = ".debug"
 

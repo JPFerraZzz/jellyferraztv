@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -26,7 +25,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
@@ -63,7 +66,12 @@ private val BACKGROUND = Color(0xFF0B0620)
 
 /** Destaque rotativo no topo da home, equivalente a Media Bar da web. */
 @Composable
-fun FerrazHero(visible: Boolean, modifier: Modifier = Modifier) {
+fun FerrazHero(
+	visible: Boolean,
+	onDown: () -> Unit,
+	onSearch: () -> Unit,
+	modifier: Modifier = Modifier,
+) {
 	val api = koinInject<ApiClient>()
 	val playbackHelper = koinInject<PlaybackHelper>()
 	val navigationRepository = koinInject<NavigationRepository>()
@@ -71,7 +79,6 @@ fun FerrazHero(visible: Boolean, modifier: Modifier = Modifier) {
 
 	var items by remember { mutableStateOf(emptyList<BaseItemDto>()) }
 	var index by remember { mutableIntStateOf(0) }
-	var focused by remember { mutableStateOf(false) }
 	val playFocus = remember { FocusRequester() }
 
 	LaunchedEffect(Unit) {
@@ -83,20 +90,23 @@ fun FerrazHero(visible: Boolean, modifier: Modifier = Modifier) {
 					sortBy = setOf(ItemSortBy.RANDOM),
 					imageTypes = setOf(ImageType.BACKDROP),
 					fields = setOf(ItemFields.OVERVIEW),
-					limit = 8,
+					limit = 12,
 				).content.items
 			}
 		}.onFailure { Timber.w(it, "Unable to load featured items") }.getOrDefault(emptyList())
+		if (items.isEmpty()) onDown()
 	}
 
-	if (!visible || items.isEmpty()) return
+	if (!visible) return
+	if (items.isEmpty()) {
+		Box(modifier.fillMaxSize().background(BACKGROUND))
+		return
+	}
 
-	// Roda sozinho, mas para enquanto se esta em cima dele
-	LaunchedEffect(items, focused) {
-		while (!focused) {
-			delay(ROTATION)
-			index = (index + 1) % items.size
-		}
+	// Roda sozinho; mudar de titulo a mao recomeca a contagem
+	LaunchedEffect(items, index) {
+		delay(ROTATION)
+		index = (index + 1) % items.size
 	}
 	LaunchedEffect(Unit) { runCatching { playFocus.requestFocus() } }
 
@@ -105,10 +115,9 @@ fun FerrazHero(visible: Boolean, modifier: Modifier = Modifier) {
 
 	Box(
 		modifier = modifier
-			.fillMaxWidth()
-			.height(232.dp)
+			.fillMaxSize()
+			.background(BACKGROUND)
 			.clipToBounds()
-			.onFocusChanged { focused = it.hasFocus }
 			.focusGroup(),
 	) {
 		AsyncImage(
@@ -121,26 +130,26 @@ fun FerrazHero(visible: Boolean, modifier: Modifier = Modifier) {
 		Box(
 			Modifier
 				.fillMaxSize()
-				.background(Brush.horizontalGradient(0f to BACKGROUND, 0.45f to BACKGROUND.copy(alpha = 0.75f), 0.8f to Color.Transparent))
+				.background(Brush.horizontalGradient(0f to BACKGROUND.copy(alpha = 0.9f), 0.4f to BACKGROUND.copy(alpha = 0.6f), 0.7f to Color.Transparent))
 		)
 
 		Box(
 			Modifier
 				.fillMaxSize()
-				.background(Brush.verticalGradient(0f to BACKGROUND, 0.2f to Color.Transparent, 0.75f to Color.Transparent, 1f to BACKGROUND))
+				.background(Brush.verticalGradient(0f to Color.Transparent, 0.55f to Color.Transparent, 1f to BACKGROUND))
 		)
 
 		Column(
 			modifier = Modifier
-				.align(Alignment.CenterStart)
-				.width(460.dp)
-				.padding(start = 48.dp),
+				.align(Alignment.BottomStart)
+				.width(480.dp)
+				.padding(start = 48.dp, bottom = 40.dp),
 			verticalArrangement = Arrangement.spacedBy(8.dp),
 		) {
 			Text(
 				text = item.name.orEmpty(),
 				color = Color.White,
-				fontSize = 28.sp,
+				fontSize = 34.sp,
 				fontWeight = FontWeight.Bold,
 				maxLines = 2,
 				overflow = TextOverflow.Ellipsis,
@@ -158,12 +167,35 @@ fun FerrazHero(visible: Boolean, modifier: Modifier = Modifier) {
 				maxLines = 3,
 				overflow = TextOverflow.Ellipsis,
 			)
-			Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+			Row(
+				horizontalArrangement = Arrangement.spacedBy(12.dp),
+				modifier = Modifier.onPreviewKeyEvent {
+					if (it.type == KeyEventType.KeyDown && it.key == Key.DirectionDown) {
+						onDown()
+						true
+					} else false
+				},
+			) {
 				Button(
 					onClick = { playbackHelper.retrieveAndPlay(item.id, false, context) },
-					modifier = Modifier.focusRequester(playFocus),
+					modifier = Modifier
+						.focusRequester(playFocus)
+						.onPreviewKeyEvent {
+							if (it.type == KeyEventType.KeyDown && it.key == Key.DirectionLeft) {
+								index = (index + items.size - 1) % items.size
+								true
+							} else false
+						},
 				) { Text(stringResource(R.string.lbl_play)) }
-				Button(onClick = { navigationRepository.navigate(Destinations.itemDetails(item.id)) }) {
+				Button(
+					onClick = { navigationRepository.navigate(Destinations.itemDetails(item.id)) },
+					modifier = Modifier.onPreviewKeyEvent {
+						if (it.type == KeyEventType.KeyDown && it.key == Key.DirectionRight) {
+							index = (index + 1) % items.size
+							true
+						} else false
+					},
+				) {
 					Text("Mais informações")
 				}
 			}
@@ -177,5 +209,12 @@ fun FerrazHero(visible: Boolean, modifier: Modifier = Modifier) {
 				}
 			}
 		}
+
+		Button(
+			onClick = onSearch,
+			modifier = Modifier
+				.align(Alignment.TopEnd)
+				.padding(top = 24.dp, end = 40.dp),
+		) { Text(stringResource(R.string.lbl_search)) }
 	}
 }
