@@ -9,6 +9,15 @@ body~#ftv-intro .ui,html #ftv-intro .ui{display:none!important}#ftv-load{positio
 #ftv-load .trilho{stroke:#2e1065}
 #ftv-load .traco{stroke:#c084fc;stroke-linecap:round;stroke-dasharray:80 197;transform-origin:50px 50px;animation:ftvRoda 1s linear infinite}
 @keyframes ftvRoda{to{transform:rotate(360deg)}}
+/* versao leve para TV: menos camadas animadas em simultaneo */
+html #ftv-intro .sp,html #ftv-intro .ring,html #ftv-intro .spd,html #ftv-intro .shine,html #ftv-intro .aurora,html #ftv-intro .card .stars{display:none!important}
+html #ftv-intro .flash{display:none!important}
+html #ftv-intro .bm{animation:none!important;transform:rotate(var(--r1));will-change:auto}
+html #ftv-intro .lyr{will-change:auto}
+html #ftv-intro .logo span{text-shadow:3px 3px 0 #6d28d9!important}
+html #ftv-intro .scene>.cam{animation:ftvCam 6.4s cubic-bezier(.45,0,.3,1) forwards,ftvEsconde 0s linear 6.7s forwards}
+html #ftv-intro .scene>.sky,html #ftv-intro .scene>.stars{animation-fill-mode:forwards}
+@keyframes ftvEsconde{to{visibility:hidden}}
 </style></head><body>
 <div id="ftv-load"><svg viewBox="0 0 100 100"><circle class="trilho" cx="50" cy="50" r="44"/><circle class="traco" cx="50" cy="50" r="44"/>
 <path d="M22 68 L50 24 L78 68Z" fill="#8b5cf6"/><path d="M50 24 L78 68 L50 68Z" fill="#5b21b6"/><path d="M50 24 L41 38 L46 36 L50 42 L55 35 L59 38Z" fill="#fff"/></svg></div>
