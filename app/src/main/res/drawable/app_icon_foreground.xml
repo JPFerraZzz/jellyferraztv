@@ -7,16 +7,8 @@
     <group android:translateX="23.62" android:translateY="30.75" android:scaleX="0.15" android:scaleY="0.15">
         <path android:pathData="M10,270L120,150L200,270Z" android:fillColor="#5B21B6" />
         <path android:pathData="M250,270L330,160L395,270Z" android:fillColor="#4C1D95" />
-        <path android:pathData="M70,270L200,40L200,270Z">
-            <aapt:attr name="android:fillColor">
-                <gradient android:startX="70" android:startY="40" android:endX="200" android:endY="270" android:startColor="#E9D5FF" android:endColor="#8B5CF6" android:type="linear" />
-            </aapt:attr>
-        </path>
-        <path android:pathData="M200,40L330,270L200,270Z">
-            <aapt:attr name="android:fillColor">
-                <gradient android:startX="200" android:startY="40" android:endX="330" android:endY="270" android:startColor="#7C3AED" android:endColor="#3B0F8C" android:type="linear" />
-            </aapt:attr>
-        </path>
+        <path android:pathData="M70,270L200,40L200,270Z" android:fillColor="#A78BFA" />
+        <path android:pathData="M200,40L330,270L200,270Z" android:fillColor="#5B21B6" />
         <path android:pathData="M200,40L168,98L186,88L200,108L216,86L232,98Z" android:fillColor="#FFFFFF" />
         <path android:pathData="M10,270L120,150L200,270M70,270L200,40L330,270M250,270L330,160L395,270M10,270L395,270" android:strokeColor="#F5EAFF" android:strokeWidth="3" android:strokeLineJoin="round" />
     </group>
