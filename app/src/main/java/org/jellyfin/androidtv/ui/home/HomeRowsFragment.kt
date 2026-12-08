@@ -16,6 +16,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.launchIn
@@ -78,6 +79,9 @@ class HomeRowsFragment : RowsSupportFragment(), AudioEventListener, View.OnKeyLi
 
 	private val helper by lazy { HomeFragmentHelper(requireContext(), userRepository, userPreferences) }
 
+	/** Verdadeiro enquanto a primeira linha esta selecionada; o destaque so aparece ai. */
+	val atTop = MutableStateFlow(true)
+
 	// Data
 	private var currentItem: BaseRowItem? = null
 	private var currentRow: ListRow? = null
@@ -97,8 +101,14 @@ class HomeRowsFragment : RowsSupportFragment(), AudioEventListener, View.OnKeyLi
 				userRepository.currentUser.filterNotNull().first()
 			}
 
-			// Start out with default sections
-			val homesections = userSettingPreferences.activeHomesections
+			// Ordem fixa do FerrazTV, igual a da home web, independente das definicoes do servidor
+			val homesections = listOf(
+				HomeSectionType.RESUME,
+				HomeSectionType.NEXT_UP,
+				HomeSectionType.LATEST_MEDIA,
+				HomeSectionType.LIVE_TV,
+				HomeSectionType.LIBRARY_TILES_SMALL,
+			)
 
 			// Make sure the rows are empty
 			val rows = mutableListOf<HomeFragmentRow>()
@@ -272,6 +282,8 @@ class HomeRowsFragment : RowsSupportFragment(), AudioEventListener, View.OnKeyLi
 			rowViewHolder: RowPresenter.ViewHolder?,
 			row: Row?,
 		) {
+			if (row != null) atTop.value = selectedPosition <= 0
+
 			if (item !is BaseRowItem) {
 				currentItem = null
 				//fill in default background
